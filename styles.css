@@ -1,0 +1,536 @@
+/* ==========================================================================
+   WhatsApp Blur — Privacy Styles & Funny Privacy Loader
+   All blur rules are gated behind html.wa-blur-enabled and individual
+   feature classes so toggling Master OFF restores everything cleanly.
+   ========================================================================== */
+
+:root {
+  --wa-blur-radius: 9px;
+  --wa-blur-media-radius: 20px;
+  --wa-blur-transition: filter 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+}
+
+html.wa-blur-intensity-light {
+  --wa-blur-radius: 5px;
+  --wa-blur-media-radius: 12px;
+}
+
+html.wa-blur-intensity-medium {
+  --wa-blur-radius: 9px;
+  --wa-blur-media-radius: 20px;
+}
+
+html.wa-blur-intensity-heavy {
+  --wa-blur-radius: 15px;
+  --wa-blur-media-radius: 28px;
+}
+
+/* --------------------------------------------------------------------------
+   1. Blur All Chat Messages
+   -------------------------------------------------------------------------- */
+html.wa-blur-enabled.wa-blur-messages #main [data-testid="msg-container"] .copyable-text,
+html.wa-blur-enabled.wa-blur-messages #main .message-in .copyable-text,
+html.wa-blur-enabled.wa-blur-messages #main .message-out .copyable-text,
+html.wa-blur-enabled.wa-blur-messages #main [data-testid="balloon-text"],
+html.wa-blur-enabled.wa-blur-messages #main [data-testid="audio-player"],
+html.wa-blur-enabled.wa-blur-messages #main [data-testid="ptt-player"],
+html.wa-blur-enabled.wa-blur-messages #main [data-testid="document-message"],
+html.wa-blur-enabled.wa-blur-messages #main [data-testid="vcard-message"],
+html.wa-blur-enabled.wa-blur-messages #main [data-testid="poll-message"],
+html.wa-blur-enabled.wa-blur-messages [data-wa-blur-role="message"] {
+  filter: blur(var(--wa-blur-radius)) !important;
+  transition: var(--wa-blur-transition);
+}
+
+html.wa-blur-enabled.wa-blur-hover.wa-blur-messages #main [data-testid="msg-container"]:hover .copyable-text,
+html.wa-blur-enabled.wa-blur-hover.wa-blur-messages #main .message-in:hover .copyable-text,
+html.wa-blur-enabled.wa-blur-hover.wa-blur-messages #main .message-out:hover .copyable-text,
+html.wa-blur-enabled.wa-blur-hover.wa-blur-messages #main [data-testid="msg-container"] .copyable-text:hover,
+html.wa-blur-enabled.wa-blur-hover.wa-blur-messages #main [data-testid="balloon-text"]:hover,
+html.wa-blur-enabled.wa-blur-hover.wa-blur-messages #main [data-testid="audio-player"]:hover,
+html.wa-blur-enabled.wa-blur-hover.wa-blur-messages #main [data-testid="ptt-player"]:hover,
+html.wa-blur-enabled.wa-blur-hover.wa-blur-messages #main [data-testid="document-message"]:hover,
+html.wa-blur-enabled.wa-blur-hover.wa-blur-messages #main [data-testid="vcard-message"]:hover,
+html.wa-blur-enabled.wa-blur-hover.wa-blur-messages #main [data-testid="poll-message"]:hover,
+html.wa-blur-enabled.wa-blur-hover.wa-blur-messages [data-wa-blur-role="message"]:hover {
+  filter: blur(0) !important;
+}
+
+/* --------------------------------------------------------------------------
+   2. Blur Contact Names (1:1 contacts, headers, message authors, info drawer)
+   -------------------------------------------------------------------------- */
+html.wa-blur-enabled.wa-blur-contact-names [data-wa-blur-role="contact-name"],
+html.wa-blur-enabled.wa-blur-contact-names #pane-side [data-testid="cell-frame-title"]:not([data-wa-blur-role="group-name"]),
+html.wa-blur-enabled.wa-blur-contact-names #main header [data-testid="conversation-info-header-chat-title"]:not([data-wa-blur-role="group-name"]),
+html.wa-blur-enabled.wa-blur-contact-names #main [data-testid="author"],
+html.wa-blur-enabled.wa-blur-contact-names [data-testid="contact-info-drawer"] span[dir="auto"][title] {
+  filter: blur(var(--wa-blur-radius)) !important;
+  transition: var(--wa-blur-transition);
+}
+
+html.wa-blur-enabled.wa-blur-hover.wa-blur-contact-names [data-wa-blur-role="contact-name"]:hover,
+html.wa-blur-enabled.wa-blur-hover.wa-blur-contact-names #pane-side [data-testid="cell-frame-title"]:not([data-wa-blur-role="group-name"]):hover,
+html.wa-blur-enabled.wa-blur-hover.wa-blur-contact-names #main header [data-testid="conversation-info-header-chat-title"]:not([data-wa-blur-role="group-name"]):hover,
+html.wa-blur-enabled.wa-blur-hover.wa-blur-contact-names #main [data-testid="author"]:hover,
+html.wa-blur-enabled.wa-blur-hover.wa-blur-contact-names [data-testid="contact-info-drawer"] span[dir="auto"][title]:hover {
+  filter: blur(0) !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. Blur Profile Pictures (Avatars in sidebar, header, drawer, groups)
+   -------------------------------------------------------------------------- */
+html.wa-blur-enabled.wa-blur-profile-pics img[src*="pps.whatsapp.net"],
+html.wa-blur-enabled.wa-blur-profile-pics #pane-side [data-testid="cell-frame-container"] img,
+html.wa-blur-enabled.wa-blur-profile-pics #main header img,
+html.wa-blur-enabled.wa-blur-profile-pics #side header img,
+html.wa-blur-enabled.wa-blur-profile-pics [data-testid="avatar"],
+html.wa-blur-enabled.wa-blur-profile-pics [data-testid="default-user"],
+html.wa-blur-enabled.wa-blur-profile-pics [data-testid="default-group"],
+html.wa-blur-enabled.wa-blur-profile-pics span[data-icon="default-user"],
+html.wa-blur-enabled.wa-blur-profile-pics span[data-icon="default-group"],
+html.wa-blur-enabled.wa-blur-profile-pics span[data-icon="default-contact-refreshed"],
+html.wa-blur-enabled.wa-blur-profile-pics span[data-icon="default-group-refreshed"],
+html.wa-blur-enabled.wa-blur-profile-pics [data-wa-blur-role="profile-pic"] {
+  filter: blur(var(--wa-blur-radius)) !important;
+  transition: var(--wa-blur-transition);
+}
+
+html.wa-blur-enabled.wa-blur-hover.wa-blur-profile-pics img[src*="pps.whatsapp.net"]:hover,
+html.wa-blur-enabled.wa-blur-hover.wa-blur-profile-pics #pane-side [data-testid="cell-frame-container"] img:hover,
+html.wa-blur-enabled.wa-blur-hover.wa-blur-profile-pics #main header img:hover,
+html.wa-blur-enabled.wa-blur-hover.wa-blur-profile-pics #side header img:hover,
+html.wa-blur-enabled.wa-blur-hover.wa-blur-profile-pics [data-testid="avatar"]:hover,
+html.wa-blur-enabled.wa-blur-hover.wa-blur-profile-pics [data-testid="default-user"]:hover,
+html.wa-blur-enabled.wa-blur-hover.wa-blur-profile-pics [data-testid="default-group"]:hover,
+html.wa-blur-enabled.wa-blur-hover.wa-blur-profile-pics span[data-icon="default-user"]:hover,
+html.wa-blur-enabled.wa-blur-hover.wa-blur-profile-pics span[data-icon="default-group"]:hover,
+html.wa-blur-enabled.wa-blur-hover.wa-blur-profile-pics span[data-icon="default-contact-refreshed"]:hover,
+html.wa-blur-enabled.wa-blur-hover.wa-blur-profile-pics span[data-icon="default-group-refreshed"]:hover,
+html.wa-blur-enabled.wa-blur-hover.wa-blur-profile-pics [data-wa-blur-role="profile-pic"]:hover {
+  filter: blur(0) !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. Blur Chat List Previews (Sidebar last-message snippets)
+   -------------------------------------------------------------------------- */
+html.wa-blur-enabled.wa-blur-chat-previews #pane-side [data-testid="cell-frame-secondary"],
+html.wa-blur-enabled.wa-blur-chat-previews #pane-side [data-testid="last-msg-status"],
+html.wa-blur-enabled.wa-blur-chat-previews [data-wa-blur-role="chat-preview"] {
+  filter: blur(var(--wa-blur-radius)) !important;
+  transition: var(--wa-blur-transition);
+}
+
+html.wa-blur-enabled.wa-blur-hover.wa-blur-chat-previews #pane-side [data-testid="cell-frame-secondary"]:hover,
+html.wa-blur-enabled.wa-blur-hover.wa-blur-chat-previews #pane-side [data-testid="last-msg-status"]:hover,
+html.wa-blur-enabled.wa-blur-hover.wa-blur-chat-previews [data-wa-blur-role="chat-preview"]:hover {
+  filter: blur(0) !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. Blur Images and Videos (Media in chats & viewer, excluding inline emojis)
+   -------------------------------------------------------------------------- */
+html.wa-blur-enabled.wa-blur-media #main img[src^="blob:"]:not(.emoji):not([data-plain-text]),
+html.wa-blur-enabled.wa-blur-media #main img[src^="data:image"]:not(.emoji):not([data-plain-text]),
+html.wa-blur-enabled.wa-blur-media #main video,
+html.wa-blur-enabled.wa-blur-media [data-testid="media-state-image"],
+html.wa-blur-enabled.wa-blur-media [data-testid="image-thumb"],
+html.wa-blur-enabled.wa-blur-media [data-testid="video-pip"],
+html.wa-blur-enabled.wa-blur-media [data-testid="media-canvas"],
+html.wa-blur-enabled.wa-blur-media [data-testid="sticker"],
+html.wa-blur-enabled.wa-blur-media [data-testid="gif-player"],
+html.wa-blur-enabled.wa-blur-media [data-testid="document-thumb"],
+html.wa-blur-enabled.wa-blur-media [data-testid="media-viewer-modal"] img,
+html.wa-blur-enabled.wa-blur-media [data-testid="media-viewer-modal"] video,
+html.wa-blur-enabled.wa-blur-media [data-wa-blur-role="media"] {
+  filter: blur(var(--wa-blur-media-radius)) !important;
+  transition: var(--wa-blur-transition);
+}
+
+html.wa-blur-enabled.wa-blur-hover.wa-blur-media #main img[src^="blob:"]:not(.emoji):not([data-plain-text]):hover,
+html.wa-blur-enabled.wa-blur-hover.wa-blur-media #main img[src^="data:image"]:not(.emoji):not([data-plain-text]):hover,
+html.wa-blur-enabled.wa-blur-hover.wa-blur-media #main video:hover,
+html.wa-blur-enabled.wa-blur-hover.wa-blur-media [data-testid="media-state-image"]:hover,
+html.wa-blur-enabled.wa-blur-hover.wa-blur-media [data-testid="image-thumb"]:hover,
+html.wa-blur-enabled.wa-blur-hover.wa-blur-media [data-testid="video-pip"]:hover,
+html.wa-blur-enabled.wa-blur-hover.wa-blur-media [data-testid="media-canvas"]:hover,
+html.wa-blur-enabled.wa-blur-hover.wa-blur-media [data-testid="sticker"]:hover,
+html.wa-blur-enabled.wa-blur-hover.wa-blur-media [data-testid="gif-player"]:hover,
+html.wa-blur-enabled.wa-blur-hover.wa-blur-media [data-testid="document-thumb"]:hover,
+html.wa-blur-enabled.wa-blur-hover.wa-blur-media [data-testid="media-viewer-modal"] img:hover,
+html.wa-blur-enabled.wa-blur-hover.wa-blur-media [data-testid="media-viewer-modal"] video:hover,
+html.wa-blur-enabled.wa-blur-hover.wa-blur-media [data-wa-blur-role="media"]:hover {
+  filter: blur(0) !important;
+}
+
+/* --------------------------------------------------------------------------
+   6. Blur Group Names (Tagged group titles & group drawer headers)
+   -------------------------------------------------------------------------- */
+html.wa-blur-enabled.wa-blur-group-names [data-wa-blur-role="group-name"],
+html.wa-blur-enabled.wa-blur-group-names [data-testid="group-info-drawer"] span[dir="auto"][title] {
+  filter: blur(var(--wa-blur-radius)) !important;
+  transition: var(--wa-blur-transition);
+}
+
+html.wa-blur-enabled.wa-blur-hover.wa-blur-group-names [data-wa-blur-role="group-name"]:hover,
+html.wa-blur-enabled.wa-blur-hover.wa-blur-group-names [data-testid="group-info-drawer"] span[dir="auto"][title]:hover {
+  filter: blur(0) !important;
+}
+
+/* --------------------------------------------------------------------------
+   7. Blur Online & Last-Seen Information
+   -------------------------------------------------------------------------- */
+html.wa-blur-enabled.wa-blur-online-status #main header [data-testid="conversation-info-header-chat-subtitle"],
+html.wa-blur-enabled.wa-blur-online-status #main header span[title*="last seen"],
+html.wa-blur-enabled.wa-blur-online-status #main header span[title*="online"],
+html.wa-blur-enabled.wa-blur-online-status #main header span[title*="typing"],
+html.wa-blur-enabled.wa-blur-online-status #main header span[title*="recording"],
+html.wa-blur-enabled.wa-blur-online-status [data-wa-blur-role="online-status"] {
+  filter: blur(var(--wa-blur-radius)) !important;
+  transition: var(--wa-blur-transition);
+}
+
+html.wa-blur-enabled.wa-blur-hover.wa-blur-online-status #main header [data-testid="conversation-info-header-chat-subtitle"]:hover,
+html.wa-blur-enabled.wa-blur-hover.wa-blur-online-status #main header span[title*="last seen"]:hover,
+html.wa-blur-enabled.wa-blur-hover.wa-blur-online-status #main header span[title*="online"]:hover,
+html.wa-blur-enabled.wa-blur-hover.wa-blur-online-status #main header span[title*="typing"]:hover,
+html.wa-blur-enabled.wa-blur-hover.wa-blur-online-status #main header span[title*="recording"]:hover,
+html.wa-blur-enabled.wa-blur-hover.wa-blur-online-status [data-wa-blur-role="online-status"]:hover {
+  filter: blur(0) !important;
+}
+
+/* --------------------------------------------------------------------------
+   8. Blur Message Previews (Quoted replies, link cards, pinned messages)
+   -------------------------------------------------------------------------- */
+html.wa-blur-enabled.wa-blur-message-previews [data-testid="quoted-message"],
+html.wa-blur-enabled.wa-blur-message-previews [data-testid="link-preview"],
+html.wa-blur-enabled.wa-blur-message-previews [data-testid="media-url-preview"],
+html.wa-blur-enabled.wa-blur-message-previews [data-testid="pinned-message-banner"],
+html.wa-blur-enabled.wa-blur-message-previews [data-testid="reply-preview"],
+html.wa-blur-enabled.wa-blur-message-previews [data-wa-blur-role="message-preview"] {
+  filter: blur(var(--wa-blur-radius)) !important;
+  transition: var(--wa-blur-transition);
+}
+
+html.wa-blur-enabled.wa-blur-hover.wa-blur-message-previews [data-testid="quoted-message"]:hover,
+html.wa-blur-enabled.wa-blur-hover.wa-blur-message-previews [data-testid="link-preview"]:hover,
+html.wa-blur-enabled.wa-blur-hover.wa-blur-message-previews [data-testid="media-url-preview"]:hover,
+html.wa-blur-enabled.wa-blur-hover.wa-blur-message-previews [data-testid="pinned-message-banner"]:hover,
+html.wa-blur-enabled.wa-blur-hover.wa-blur-message-previews [data-testid="reply-preview"]:hover,
+html.wa-blur-enabled.wa-blur-hover.wa-blur-message-previews [data-wa-blur-role="message-preview"]:hover {
+  filter: blur(0) !important;
+}
+
+/* ==========================================================================
+   Funny Privacy Loader Overlay (Non-blocking, Lightweight CSS Keyframes)
+   ========================================================================== */
+#wa-blur-loader-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483646;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  pointer-events: none;
+  background: radial-gradient(circle at center, rgba(11, 20, 26, 0.42), rgba(11, 20, 26, 0.16));
+  opacity: 0;
+  transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#wa-blur-loader-overlay.is-visible {
+  opacity: 1;
+}
+
+#wa-blur-loader-overlay.is-leaving {
+  opacity: 0;
+}
+
+.wa-blur-loader-card {
+  position: relative;
+  overflow: hidden;
+  width: min(336px, calc(100vw - 32px));
+  padding: 24px 22px 20px;
+  border-radius: 22px;
+  background: linear-gradient(155deg, rgba(17, 27, 33, 0.96) 0%, rgba(11, 20, 26, 0.98) 100%);
+  border: 1px solid rgba(37, 211, 102, 0.34);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.55),
+    0 0 36px rgba(37, 211, 102, 0.14);
+  backdrop-filter: blur(14px);
+  text-align: center;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  color: #e9edef;
+  pointer-events: auto;
+  transform: translateY(10px) scale(0.96);
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#wa-blur-loader-overlay.is-visible .wa-blur-loader-card {
+  transform: translateY(0) scale(1);
+}
+
+#wa-blur-loader-overlay.is-leaving .wa-blur-loader-card {
+  transform: translateY(-8px) scale(0.96);
+}
+
+.wa-blur-loader-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  color: #8696a0;
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background 0.18s ease, color 0.18s ease;
+  z-index: 3;
+}
+
+.wa-blur-loader-close:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #e9edef;
+}
+
+/* Floating Particles */
+.wa-blur-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.wa-blur-particle {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #25d366;
+  opacity: 0.35;
+  animation: waBlurFloat 3.4s ease-in-out infinite;
+}
+
+.wa-blur-particle:nth-child(1) {
+  left: 14%;
+  top: 72%;
+  animation-delay: 0s;
+}
+.wa-blur-particle:nth-child(2) {
+  left: 82%;
+  top: 66%;
+  width: 4px;
+  height: 4px;
+  background: #5ef293;
+  animation-delay: 0.6s;
+}
+.wa-blur-particle:nth-child(3) {
+  left: 24%;
+  top: 22%;
+  width: 3px;
+  height: 3px;
+  animation-delay: 1.1s;
+}
+.wa-blur-particle:nth-child(4) {
+  left: 74%;
+  top: 20%;
+  width: 6px;
+  height: 6px;
+  opacity: 0.22;
+  animation-delay: 1.5s;
+}
+.wa-blur-particle:nth-child(5) {
+  left: 50%;
+  top: 84%;
+  width: 4px;
+  height: 4px;
+  background: #00a884;
+  animation-delay: 0.9s;
+}
+
+@keyframes waBlurFloat {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 0.22;
+  }
+  50% {
+    transform: translateY(-14px) scale(1.25);
+    opacity: 0.65;
+  }
+}
+
+/* Stage Visual */
+.wa-blur-stage-visual {
+  position: relative;
+  height: 76px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 10px;
+  z-index: 2;
+}
+
+.wa-blur-emoji {
+  font-size: 48px;
+  line-height: 1;
+  user-select: none;
+  display: inline-block;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.35));
+}
+
+.wa-blur-emoji.is-bouncing {
+  animation: waBlurBounce 0.72s ease-in-out infinite;
+}
+
+.wa-blur-emoji.is-peeking {
+  animation: waBlurPeek 0.85s ease-in-out infinite;
+}
+
+@keyframes waBlurBounce {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  45% {
+    transform: translateY(-11px) scale(1.07);
+  }
+  70% {
+    transform: translateY(2px) scale(0.97);
+  }
+}
+
+@keyframes waBlurPeek {
+  0%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+  30% {
+    transform: rotate(-10deg) translateX(-3px) scale(1.08);
+  }
+  65% {
+    transform: rotate(9deg) translateX(3px) scale(1.1);
+  }
+}
+
+/* Shield Glow Visual */
+.wa-blur-shield-wrap {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  animation: waBlurShieldPop 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.wa-blur-shield-ring {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(37, 211, 102, 0.42) 0%, rgba(37, 211, 102, 0) 70%);
+  animation: waBlurShieldGlow 1.3s ease-in-out infinite;
+}
+
+.wa-blur-shield-wrap svg {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  filter: drop-shadow(0 0 14px rgba(37, 211, 102, 0.55));
+}
+
+@keyframes waBlurShieldPop {
+  0% {
+    transform: scale(0.65);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes waBlurShieldGlow {
+  0%,
+  100% {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.22);
+    opacity: 1;
+  }
+}
+
+.wa-blur-loader-msg {
+  position: relative;
+  z-index: 2;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: #e9edef;
+  margin-bottom: 4px;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.wa-blur-loader-sub {
+  position: relative;
+  z-index: 2;
+  font-size: 11.5px;
+  color: #8696a0;
+  margin-bottom: 12px;
+}
+
+.wa-blur-loader-dots {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  gap: 6px;
+}
+
+.wa-blur-loader-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  transition: background 0.25s ease, width 0.25s ease;
+}
+
+.wa-blur-loader-dot.is-active {
+  width: 18px;
+  border-radius: 999px;
+  background: #25d366;
+}
+
+/* ==========================================================================
+   Alt + B Quick Toggle Toast
+   ========================================================================== */
+#wa-blur-shortcut-toast {
+  position: fixed;
+  top: 18px;
+  right: 20px;
+  z-index: 2147483647;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  background: rgba(17, 27, 33, 0.95);
+  border: 1px solid rgba(37, 211, 102, 0.38);
+  color: #e9edef;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+#wa-blur-shortcut-toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
