@@ -1,0 +1,1 @@
+# WP-Privacy-Blur-Extension
